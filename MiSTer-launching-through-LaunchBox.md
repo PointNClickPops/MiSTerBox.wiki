@@ -2,13 +2,18 @@ With Wizzo’s MiSTer Extensions, we can now launch files on the MiSTer over the
 
 What you’ll need (or, at least, what I used):
 
--[MiSTer Extensions](https://github.com/wizzomafizzo/mrext)
+[MiSTer Extensions](https://github.com/wizzomafizzo/mrext)
 or with update_all (enabling the option in Tools & Scripts)
--[LaunchBox](https://www.launchbox-app.com/download)
--[FilelistCreator](https://www.sttmedia.com/filelistcreator-download)
--[FileBot_4.8.5](https://github.com/barry-allen07/FB-Mod/releases)
--[Notepad++](https://notepad-plus-plus.org/downloads/)  <--- optional, but can make renaming way more streamlined.
--[grepWin](https://github.com/stefankueng/grepWin/releases)  <--- optional, but can be helpful for changes and mistakes.
+
+[LaunchBox](https://www.launchbox-app.com/download)
+
+[FilelistCreator](https://www.sttmedia.com/filelistcreator-download)
+
+[FileBot_4.8.5](https://github.com/barry-allen07/FB-Mod/releases)
+
+[Notepad++](https://notepad-plus-plus.org/downloads/)  <--- optional, but can make renaming way more streamlined.
+
+[grepWin](https://github.com/stefankueng/grepWin/releases)  <--- optional, but can be helpful for changes and mistakes.
 
 
 First and foremost, thank you to Wizzo for the utilities and notes that made this all possible. And thank you to everyone else that works on this amazing project. Be sure to throw Wizzo, Sorg, and all of these cats some love and (perhaps monetary) appreciation. 
