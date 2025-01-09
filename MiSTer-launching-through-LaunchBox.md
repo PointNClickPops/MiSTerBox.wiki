@@ -16,6 +16,7 @@ or with update_all (enabling the option in Tools & Scripts)
 [grepWin](https://github.com/stefankueng/grepWin/releases)  <--- optional, but can be helpful for changes and mistakes.
 
 
+
 First and foremost, thank you to Wizzo for the utilities and notes that made this all possible. And thank you to everyone else that works on this amazing project. Be sure to throw Wizzo, Sorg, and all of these cats some love and (perhaps monetary) appreciation. 
 
 NOTE: As I was putting the finishing touches on this guide, I saw that ZapLauncher is a thing in development, but I don’t know how far away that is. So, maybe this isn’t for you, but I think this method has its benefits – and works today.
@@ -28,7 +29,7 @@ The main command to get a title running follows something like this:
 
 `curl --request POST --url "http://192.168.1.100:8182/api/launch" --data "{\"path\":\"/media/usb0/games/PSX/Extreme Juggling (USA)/Extreme Juggling (USA).cue\"}"`
 
-Linux Konsole:
+**Linux Konsole:**
 
 `curl --request POST --url "http://192.168.1.100:8182/api/launch" --data '{"path":"/media/fat/games/SNES/K/Kirby’s Bad Trip (U) [!].sfc"}'`
 
@@ -47,7 +48,7 @@ Also, you need to be aware of files with names that are too long. This guide wil
 
 Now then, let’s use Genesis/MD as an example and let’s say your drive is showing up as the G:\ drive. In the drive, go to G:\games and drag the MegaDrive folder into FilelistCreator. Click on the format tab to sort by file extension. There may be a bunch of file types, but the only ones we’re interested in here are the .bin, .gen, and .md files. So, go down the list from extension to extension, highlighting and deleting any unnecessary groups of files (like .txt, .pdf, etc.). You should only have the supported .bin, .gen, and/or .md files in the list when done. Each line will look something like this: 
 
-[G:\games](https://github.com/G:/Games)\MegaDrive\C\Croquet '95 (USA, Europe).md
+`G:\games\MegaDrive\C\Croquet '95 (USA, Europe).md`
 
 ...and thankfully grouped alphabetically by format in case you need to double check your work. Now, uncheck Columns>Format and save the file.(7) The default “file-list” prompt is what is passed into our file splitter (more on that in a sec…), but I would get into the habit of adding the system and file-extensions-used as a note for what needs replacement in Notepad++. (E.g. let’s say no .gen files so something like: file-list-Mega-md, bin.txt) When saved (close to the root of the drive if you can), it’ll open in regular Notepad right away. Here is where I’d use Edit>Replace... (Ctrl-H) change all of the \  to  /   This is done, in part, because we’re passing these in as web addresses which needs the forward slash. Save that, then make a copy of the file - denoting the copy as the one used for renaming.
 
@@ -98,7 +99,7 @@ and Replace With:
 
 So, the original file-list is good-to-go. While it’s really only optional, I also went into the file-list-Copy.txt file and removed the .md and .bin extensions from all entries from that list. This will give you final files without a .md.bat or .bin.bat extension. Note that the drop-down lists in the Replace window are your friend. Save those files when you’re done (note that the save-all and close-all options are also your friend).
 
-Now, in a new Notepad (whichever) file, paste the following text:-------------------
+Now, in a new Notepad (whichever) file, paste the following text:
 
 `@echo on`
 `setlocal enabledelayedexpansion`
@@ -115,7 +116,6 @@ Now, in a new Notepad (whichever) file, paste the following text:---------------
 
 `endlocal`
 
------------------------------END (don’t copy this line)------------------------------------
 
 Save that as something like #filesplitter#.bat  You’ll be using that in the same folder as your file-list files. At this point, make sure your original file (now with the curl commands) is called file-list.txt – the Copy will be used in a bit (doesn’t matter what that one is named, so maybe best to keep that with the platform and extension notes still in the name).
 
@@ -146,7 +146,7 @@ See, LaunchBox REALLY wants to have an emulator or program attached to a platfor
 So, there’s two different options. They both do the same thing, but one of them runs silently, which you may or may not like. One is another .bat file and the other a VBS script. I started using the former, but migrated to the latter. Paste one of the two into a new Notepad document and save with the extension as indicated (.bat or .vbs):
 
 
-# **--------------------------------------Launcher Scripts---------------------------------------**
+# **-----------------------------------Launcher Scripts------------------------------------**
 
 ## ------------------------As a batch file (e.g. LauncherHDD.bat):-------------------------
 
@@ -259,4 +259,4 @@ I also did some more fun stuff like change the icon to the MiSTer’s LaunchBox 
 (12) - And the _Computer folder, but that’s not as relevant to this. Should work the same, I’d imagine, if you did have custom cores you were using. Again, haven’t tooled with Computer cores much outside of ao486, so I shouldn’t assume too much.
 
 
-Thanks for reading and happy gaming!
+**Thanks for reading and happy gaming!**
