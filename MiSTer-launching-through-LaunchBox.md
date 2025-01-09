@@ -2,20 +2,13 @@ With Wizzo’s MiSTer Extensions, we can now launch files on the MiSTer over the
 
 What you’ll need (or, at least, what I used):
 
--MiSTer Extensions
-	https://github.com/wizzomafizzo/mrext
-                                             or
-            with update_all (enabling the option in Tools & Scripts)
--LaunchBox
-	https://www.launchbox-app.com/download
--FilelistCreator
-	https://www.sttmedia.com/filelistcreator-download
--FileBot_4.8.5
-	https://github.com/barry-allen07/FB-Mod/releases
--Notepad++  <--- optional, but can make renaming way more streamlined.
-	https://notepad-plus-plus.org/downloads/
--grepWin  <--- optional, but can be helpful for changes and mistakes.
-	https://github.com/stefankueng/grepWin/releases
+-[MiSTer Extensions](https://github.com/wizzomafizzo/mrext)
+or with update_all (enabling the option in Tools & Scripts)
+-[LaunchBox](https://www.launchbox-app.com/download)
+-[FilelistCreator](https://www.sttmedia.com/filelistcreator-download)
+-[FileBot_4.8.5](https://github.com/barry-allen07/FB-Mod/releases)
+-[Notepad++](https://notepad-plus-plus.org/downloads/)  <--- optional, but can make renaming way more streamlined.
+-[grepWin](https://github.com/stefankueng/grepWin/releases)  <--- optional, but can be helpful for changes and mistakes.
 
 
 First and foremost, thank you to Wizzo for the utilities and notes that made this all possible. And thank you to everyone else that works on this amazing project. Be sure to throw Wizzo, Sorg, and all of these cats some love and (perhaps monetary) appreciation. 
@@ -26,7 +19,7 @@ Make sure to get what is needed (above) and then we’ll start. It’ll be helpf
 
 The main command to get a title running follows something like this:
 
-Windows Command Prompt (CMD):
+**Windows Command Prompt (CMD):**
 
 `curl --request POST --url "http://192.168.1.100:8182/api/launch" --data "{\"path\":\"/media/usb0/games/PSX/Extreme Juggling (USA)/Extreme Juggling (USA).cue\"}"`
 
@@ -64,38 +57,38 @@ Open both the original and copy in Notepad++ (the tabs will help ease the back-a
 
 Then, Find What (make sure it’s your drive’s correct drive letter(s):
 
-[G:/games](https://github.com/G:/Games)/
+`G:/games`
 
 and Replace With (it’s a single line):
 
-curl --request POST --url "http://%MISTERIP%/api/launch" --data "{\"path\":\"/media/%MISTERDRIVE%/games/
+`curl --request POST --url "http://%MISTERIP%/api/launch" --data "{\"path\":\"/media/%MISTERDRIVE%/games/`
 
 
 Jump over to the file-list-Copy.txt, Find What:
 
-[G:/games](https://github.com/G:/Games)/
+`G:/games`
 
 and Replace With:
 
-Nothing [Empty] – leave it blank to remove the string.
+`Nothing [Empty] – leave it blank to remove the string.`
 
 
 Go back to the original and Find What:
 
-.md
+`.md`
 
 and Replace With:
 
-.md\"}"
+`.md\"}"`
 
 
 Then, Find What:
 
-.bin
+`.bin`
 
 and Replace With:
 
-.bin\"}"
+`.bin\"}"`
 
 
 So, the original file-list is good-to-go. While it’s really only optional, I also went into the file-list-Copy.txt file and removed the .md and .bin extensions from all entries from that list. This will give you final files without a .md.bat or .bin.bat extension. Note that the drop-down lists in the Replace window are your friend. Save those files when you’re done (note that the save-all and close-all options are also your friend).
@@ -148,9 +141,9 @@ See, LaunchBox REALLY wants to have an emulator or program attached to a platfor
 So, there’s two different options. They both do the same thing, but one of them runs silently, which you may or may not like. One is another .bat file and the other a VBS script. I started using the former, but migrated to the latter. Paste one of the two into a new Notepad document and save with the extension as indicated (.bat or .vbs):
 
 
---------------------------------------Launcher Scripts---------------------------------------
+# **--------------------------------------Launcher Scripts---------------------------------------**
 
-------------------------As a batch file (e.g. LauncherHDD.bat):-------------------------
+## ------------------------As a batch file (e.g. LauncherHDD.bat):-------------------------
 
 `@echo off`
 `set "MISTERIP=192.168.1.100:8182"`
@@ -170,9 +163,7 @@ So, there’s two different options. They both do the same thing, but one of the
 `rem For calling/launching the passed-in batch for a title.`
 `"%~1"`
 
------------------------------END (don’t copy this line)------------------------------------
-
-------------As a VBS script that runs silently (e.g. LauncherSD.vbs):----------------
+## ------------As a VBS script that runs silently (e.g. LauncherSD.vbs):----------------
 
 `Dim MISTERIP`
 `MISTERIP = "192.168.1.100:8182"`
@@ -205,8 +196,6 @@ So, there’s two different options. They both do the same thing, but one of the
     `shell.Run "cmd /c """ & filePath & """", 0, False`
 `End If`
 
------------------------------END (don’t copy this line)------------------------------------
-
 
 I made it a point to comment these so you know what everything is doing, more or less. The main thing is to put in your MiSTer’s IP address into the “MISTERIP=192.168.1.100:8182" field (the 8182 should be the same, but the option is there if it changes) and set the “MISTERDRIVE=” to, likely, usb0 or fat. This means that you’ll want a copy of these Launchers for each drive used and possibly for each unique IP, too.
 
@@ -231,14 +220,14 @@ If stuff isn’t launching, you may need to double check if your games folder na
 I also did some more fun stuff like change the icon to the MiSTer’s LaunchBox icon to the MiSTer-kun icon to differentiate between my 2 LaunchBox installs. It’d be rad to do that with the other LaunchBox icons. I also changed the theme to better differentiate between the two installs.
 
 
-Things I may try to figure out how to do:
+## Things I may try to figure out how to do:
 
 ---Keep the Launcher script running while the game is running for LaunchBox playtime. I’m not sure if this could work – or even if LaunchBox works this way - but perhaps something like indexStatus:{inProgress} could work for keeping the Launcher running until the game closes. I don’t know how to use that as there were no examples, and I spent way too much time trying to figure it out. However, if you launch a game and don’t touch LaunchBox, it’ll keep a timer running for the playtime until you do touch it.
 ---Automate the heck out of it. I’m no scripting expert by any means – I hobbled my way through this – but it should theoretically be possible to make a script that checks each platform and makes the appropriate batch (or whatever) files from supported file-types per platform, full file name, and adjusting for the intended OS command line quirks. It would be great to be able to do your whole (or select portions of your) library in one (mostly unattended) go. Maybe even something that could check for new files? It’s going to take a lot of time for me to get to that level of scripting.
 ---Maybe adding lines to back up save files locally. You could theoretically set up something for cloud saves, checking for and replacing saves with the newest file - with options for historical saves.
 
 
-Notes:
+## Notes:
 
 (1) - I’m pretty sure this should work from other launchers, too, but I tested it on and use LaunchBox on Windows, so I can only verify that specifically.
 
