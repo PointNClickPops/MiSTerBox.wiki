@@ -1,6 +1,6 @@
 With Wizzo’s MiSTer Extensions, we can now launch files on the MiSTer over the network from console/curl commands. This guide shows you how to make pointers to your files to load into and launch from LaunchBox. [(1)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) 
 
-What you’ll need (or, at least, what I used):
+## What you’ll need (or, at least, what I used):
 
 [MiSTer Extensions](https://github.com/wizzomafizzo/mrext)
 or with update_all (enabling the option in Tools & Scripts)
@@ -15,11 +15,11 @@ or with update_all (enabling the option in Tools & Scripts)
 
 [grepWin](https://github.com/stefankueng/grepWin/releases)  <--- optional, but can be helpful for changes and mistakes.
 
-
+# Guide:
 
 First and foremost, thank you to Wizzo for the utilities and notes that made this all possible. And thank you to everyone else that works on this amazing project. Be sure to throw Wizzo, Sorg, and all of these cats some love and (perhaps monetary) appreciation. 
 
-NOTE: As I was putting the finishing touches on this guide, I saw that ZapLauncher is a thing in development, but I don’t know how far away that is. So, maybe this isn’t for you, but I think this method has its benefits – and works today.
+_NOTE: As I was putting the finishing touches on this guide, I saw that [ZapLauncher](https://github.com/Anime0t4ku/ZapLauncher) is a thing in development, but I don’t know how far away that is. So, maybe this isn’t for you, but I think this method has its benefits – and works today!_
 
 Make sure to get what is needed (above) and then we’ll start. It’ll be helpful to have a static-IP for your MiSTer, but not completely necessary. [(2)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) Once you have that, launch the Remote script from the MiSTer’s script menu to get that running and set it to boot with your MiSTer. That’ll also have your MiSTer’s IP, so make note of that.
 
@@ -27,26 +27,26 @@ The main command to get a title running follows something like this:
 
 **Windows Command Prompt (CMD):**
 
-`curl --request POST --url "http://192.168.1.100:8182/api/launch" --data "{\"path\":\"/media/usb0/games/PSX/Extreme Juggling (USA)/Extreme Juggling (USA).cue\"}"`
+    curl --request POST --url "http://192.168.1.100:8182/api/launch" --data "{\"path\":\"/media/usb0/games/PSX/Extreme Juggling (USA)/Extreme Juggling (USA).cue\"}"
 
 **Linux Konsole:**
 
-`curl --request POST --url "http://192.168.1.100:8182/api/launch" --data '{"path":"/media/fat/games/SNES/K/Kirby’s Bad Trip (U) [!].sfc"}'`
+    curl --request POST --url "http://192.168.1.100:8182/api/launch" --data '{"path":"/media/fat/games/SNES/K/Kirby’s Bad Trip (U) [!].sfc"}'
 
 
-We’ll be modifying that a bit to make it a bit more portable, but that (single) line is the key to all of this. There’s probably other ways to accomplish this same thing, but this is what I used and, with some mild syntax changes, works fine on Linux, too. The rest of the guide, however, will be referencing the Windows side of things, but I at least wanted to highlight the different syntax between the two OSes. [(3)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) The files you’ll be using will likely be in /media/fat (for the SD card) or /media/usb0 (external USB). The platform names are pretty set-in-stone (and seemingly VERY case sensitive – had to update some folder names, myself).
+We’ll be modifying that a bit to make it a bit more portable, but that (single) line is the key to all of this. There’s probably other ways to accomplish this same thing, but this is what I used and, with some mild syntax changes, works fine on Linux, too. The rest of the guide, however, will be referencing the Windows side of things, but I at least wanted to highlight the different syntax between the two OSes. [(3)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) The files you’ll be using will likely be in `/media/fat/` (for the SD card) or `/media/usb0/` (external USB). The platform names are pretty set-in-stone (and seemingly VERY case sensitive – had to update some folder names, myself).
 
-You’re going to want to connect your MiSTer drive containing your files to your computer. If you’re using the SD card for your games, this might get tricky with Windows as the card is Linux formatted. These next steps, I believe, can be done on Linux - the utilities listed above all have Linux releases (except grepWin) or you can find a utility to read the Linux partition, or work off of a backup that maintains the same file layout. So, for myself, all of my files with the exception of Arcade stuff are on my USB HDD. So, I made a local copy [(4)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) of my Arcade .mra files in the /media/fat/_Arcade folder and attached my MiSTer’s NTFS formatted HDD to my PC. 
+You’re going to want to connect your MiSTer drive containing your files to your computer. If you’re using the SD card for your games, this might get tricky with Windows as the card is Linux formatted. These next steps, I believe, can be done on Linux - the utilities listed above all have Linux releases (except grepWin) or you can find a utility to read the Linux partition, or work off of a backup that maintains the same file layout. So, for myself, all of my files with the exception of Arcade stuff are on my USB HDD. So, I made a local copy [(4)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) of my Arcade .mra files in the `/media/fat/_Arcade` folder and attached my MiSTer’s NTFS formatted HDD to my PC. 
 
-Open FilelistCreator. In the settings on the right, you’ll want “Files” checked and Folders unchecked. In the “General” column, have everything unchecked except Path and Format (the latter only for sorting). Under Table Structure>Additional Information options, uncheck everything. Make sure to go into Settings>Save or Load Settings to save and not have to redo this on every program start.
+Open _`FilelistCreator`_. In the settings on the right, you’ll want _Files_ checked and _Folders_ unchecked. In the _General_ column, have everything unchecked except _Path_ and _Format_ (the latter only for sorting). Under _Table Structure>Additional Information_ options, uncheck everything. Make sure to go into _Settings>Save or Load Settings_ to save and not have to redo this on every program start.
 
-Now, there’s several ways you can approach this, and while you could try to do this all in one fell swoop, there may be a lot of conflicting file extensions for renaming (like .bin being what you load in one core, but ignore in another) so how granular you get may depend on the complexity and variety of your file types. I found that it was overall easier to do this on a per-platform basis – less possibility for error or overlooking something, although a bit time consuming. So, we’ll be dragging the folder containing each platform’s files onto FilelistCreator (or use the “Search Folder...” option).[(5)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes)
+Now, there’s several ways you can approach this, and while you could try to do this all in one fell swoop, there may be a lot of conflicting file extensions for renaming (like `.bin` being what you load in one core, but ignore in another) so how granular you get may depend on the complexity and variety of your file types. I found that it was overall easier to do this on a per-platform basis – less possibility for error or overlooking something, although a bit time consuming. So, we’ll be dragging the folder containing each platform’s files onto `FilelistCreator` (or use the _Search Folder..._ option).[(5)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes)
 
-Also, keep in mind that the Remote-api needs to call a file with an appropriate extension which, to be clear, doesn’t currently (as far as I’m aware) include a zip format. In other words, you’ll need your files unzipped and in as few nested folders as possible - loose if possible as LaunchBox doesn’t seem to like files that are too nested. For example, I haven’t had problems with /A /B /C /D-F...etc. folders, but have had problems with Platform/GAMENAME/Disc 1/Files.ext instead of the seemingly preferred Platform/GAMENAME (Disc 1)/Files.ext, etc. folders. Stuff like Platform/M/GAMENAME/manyfiles.ext seemed fine.
+Also, keep in mind that the `Remote-api` needs to call a file with an appropriate extension which, to be clear, doesn’t currently (as far as I’m aware) include a zip format. In other words, you’ll need your files unzipped and in as few nested folders as possible - loose if possible as `LaunchBox` doesn’t seem to like files that are too nested. For example, I haven’t had problems with `/A /B /C /D-F`...etc. folders, but have had problems with `Platform/GAMENAME/Disc 1/Files.ext` instead of the seemingly preferred `Platform/GAMENAME (Disc 1)/Files.ext`, etc. folders. Stuff like `Platform/M/GAMENAME/manyfiles.ext` seemed fine.
 
-Also, you need to be aware of files with names that are too long. This guide will allow them to be created, but they can’t be edited or launched without removing characters from the file and/or folders down the tree. Might be a good idea to have LaunchBox on the root of your PC drive to alleviate potential problems with that. Hacks and Computer files were the biggest culprits. Had some single files in folders which also led to long overall names. [(6)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes)
+Also, you need to be aware of files with names that are too long. This guide will allow them to be created, but they can’t be edited or launched without removing characters from the file and/or folders down the tree. Might be a good idea to have `LaunchBox` on the root of your PC drive to alleviate potential problems with that. Hacks and Computer files were the biggest culprits. Had some single files in folders which also led to long overall names. [(6)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes)
 
-Now then, let’s use Genesis/MD as an example and let’s say your drive is showing up as the G:\ drive. In the drive, go to G:\games and drag the MegaDrive folder into FilelistCreator. Click on the format tab to sort by file extension. There may be a bunch of file types, but the only ones we’re interested in here are the .bin, .gen, and .md files. So, go down the list from extension to extension, highlighting and deleting any unnecessary groups of files (like .txt, .pdf, etc.). You should only have the supported .bin, .gen, and/or .md files in the list when done. Each line will look something like this: 
+Now then, let’s use Genesis/MD as an example and let’s say your drive is showing up as the `G:\` drive. In the drive, go to `G:\games` and drag the _MegaDrive_ folder into `FilelistCreator`. Click on the _format_ tab to sort by file extension. There may be a bunch of file types, but the only ones we’re interested in here are the `.bin`, `.gen`, and `.md` files. So, go down the list from extension to extension, highlighting and deleting any unnecessary groups of files (like `.txt`, `.pdf`, etc.). You should only have the supported `.bin`, `.gen`, and/or `.md` files in the list when done. Each line will look something like this: 
 
 `G:\games\MegaDrive\C\Croquet '95 (USA, Europe).md`
 
@@ -54,28 +54,28 @@ Now then, let’s use Genesis/MD as an example and let’s say your drive is sho
 
 Open both the original and copy in Notepad++ (the tabs will help ease the back-and-forth string replacing). Go to _Search>Replace..._ (Ctrl-H). In the original _file-list.txt_, we’ll need to change a few extra things first to make sure stuff is split up properly (with characters intact) and for being passed in as web addresses. You’ll Find and Replace All:
 
-`^` with `^^`      <--for proper URL passing (do this first to not mess up the rest of this list)
+`^` with `^^`   <--for proper URL passing (do this first to not mess up the rest of this list)
 
-`!` with `^!`       <--so any ! survives the individual line to file separation.
+`!` with `^!`   <--so any ! survives the individual line to file separation.
 
 `&` with `^&`   <--for proper URL passing
 
-`%` with `%%` ``````````````<--for proper URL passing launching from the .bat (alone and with ^ only worked from CMD itself)
+`%` with `%%`   <--for proper URL passing launching from the .bat (alone and with ^ only worked from CMD itself)
 
-@ # $ * seem fine.
+`@ # $ *` seem fine.
 
 Then, Find What (make sure it’s your drive’s correct drive letter(s):
 
-`G:/games`
+    G:/games/
 
 and Replace With (it’s a single line):
 
-`curl --request POST --url "http://%MISTERIP%/api/launch" --data "{\"path\":\"/media/%MISTERDRIVE%/games/`
+    curl --request POST --url "http://%MISTERIP%/api/launch" --data "{\"path\":\"/media/%MISTERDRIVE%/games/
 
 
 Jump over to the file-list-Copy.txt, Find What:
 
-`G:/games`
+    G:/games/
 
 and Replace With:
 
@@ -84,40 +84,40 @@ and Replace With:
 
 Go back to the original and Find What:
 
-`.md`
+    .md
 
 and Replace With:
 
-`.md\"}"`
+    .md\"}"
 
 
 Then, Find What:
 
-`.bin`
+    .bin
 
 and Replace With:
 
-`.bin\"}"`
+    .bin\"}"
 
 
 So, the original file-list is good-to-go. While it’s really only optional, I also went into the file-list-Copy.txt file and removed the .md and .bin extensions from all entries from that list. This will give you final files without a .md.bat or .bin.bat extension. Note that the drop-down lists in the Replace window are your friend. Save those files when you’re done (note that the save-all and close-all options are also your friend).
 
 Now, in a new Notepad (whichever) file, paste the following text:
 
-`@echo on`
-`setlocal enabledelayedexpansion`
+    @echo on
+    setlocal enabledelayedexpansion
 
-`rem Counter for file names`
-`set count=100001`
+    rem Counter for file names
+    set count=100001
 
-`rem Read file-list.txt and split each line into its own file`
-`for /f "delims=" %%i in (file-list.txt) do (`
-    `set "line=%%i"`
-    `echo !line! > "line_!count!.bat"`
-    `set /a count+=1`
-`)`
+    rem Read file-list.txt and split each line into its own file
+    for /f "delims=" %%i in (file-list.txt) do (
+        set "line=%%i"
+        echo !line! > "line_!count!.bat"
+        set /a count+=1
+    )
 
-`endlocal`
+    endlocal
 
 
 Save that as something like #filesplitter#.bat  You’ll be using that in the same folder as your file-list files. At this point, make sure your original file (now with the curl commands) is called file-list.txt – the Copy will be used in a bit (doesn’t matter what that one is named, so maybe best to keep that with the platform and extension notes still in the name).
@@ -126,98 +126,94 @@ Run #filesplitter#.bat
 
 It’ll spit out a bunch of sequential files like this:
 
-line_100001.bat
-
-line_100002.bat
-
-line_100003.bat
-
-line_100004.bat
-
-...etc
+    line_100001.bat
+    line_100002.bat
+    line_100003.bat
+    line_100004.bat
+    ...etc
 
 Now, open up FileBot, using the default Rename tab/option. Highlight all of those line_#.bat files in your folder. By grabbing line_100001.bat specifically, drag all of those files onto the left-hand “Original Files” portion of the FileBot window. The list should start with line_100001.bat and go down the list sequentially otherwise the next step won’t work properly. Then, grab the file-list-Copy.txt and drag that to the right-hand “New Names” portion. Click on “Rename” and all of those line_#.bat files will be renamed and placed into folders that match the original file tree. So, in this example, then, you’ll now have a folder called MegaDrive with /A /B /C... folders and the .bat files inside renamed to match, just like the original folder. Open/Edit any one of those .bat files to make sure nothing got messed up with your process; the name of the .bat file should match the name of the file being called. 
 
-I’d move that MegaDrive (and all subsequent split/rename) folder(s) to another location to keep the clutter free in that work folder. Now it’s just a matter of going down the line and doing this for all of the systems you want represented in LaunchBox.[(8)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) It’s up to you what kind of workflow would work out best / most efficiently for you, but that process is what worked out for me.
+I’d move that MegaDrive (and all subsequent split/rename) folder(s) to another location to keep the clutter free in that work folder. Now it’s just a matter of going down the line and doing this for all of the systems you want represented in `LaunchBox`.[(8)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) It’s up to you what kind of workflow would work out best / most efficiently for you, but that process is what worked out for me.
 
 ### Some notes on what gets passed in with some systems:
 
--Arcade games work fine by calling the .mra files in the _Arcade folder(s). That also helps with getting proper names into LaunchBox for scraping. You can seemingly call any .mra file, like favorites.
+-Arcade games work fine by calling the .mra files in the _Arcade folder(s). That also helps with getting proper names into `LaunchBox` for scraping. You can seemingly call any .mra file, like favorites.
 
--NeoGeo just needs the main game folder passed in; I’d still make a list using the crom0 files just so you can have something to replace in NotePad++ for the last bit of the string. Getting them scraped properly in LaunchBox, though, didn’t work (to which I was surprised). There’s a romset.xml file in the NeoGeo games folder that I used with a spreadsheet and FileBot to (painstakingly) get those files renamed. Hopefully there’s a better process someone can find.
+-NeoGeo just needs the main game folder passed in; I’d still make a list using the crom0 files just so you can have something to replace in NotePad++ for the last bit of the string. Getting them scraped properly in `LaunchBox`, though, didn’t work (to which I was surprised). There’s a romset.xml file in the NeoGeo games folder that I used with a spreadsheet and FileBot to (painstakingly) get those files renamed. Hopefully there’s a better process someone can find.
 
 -Be careful with mixed GB files in cores like Super GB and GB-2P [(9)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes). I did the .gb files first and then copied the messed up remaining file extensions for proper renaming. So `.gb` to `.gb\”}”` then `gb\"}"c` to `gbc\"}"` and (if relevant) `gb\"}"a` to `gba\"}"`
 
-So, you may be saying, “Wait! These files don’t work at all!” Well, we’re most of the way there, but there’s still one main thing to do before we import our files into LaunchBox. 
+So, you may be saying, “Wait! These files don’t work at all!” Well, we’re most of the way there, but there’s still one main thing to do before we import our files into `LaunchBox`. 
 
-See, LaunchBox REALLY wants to have an emulator or program attached to a platform. Originally, I had all of these .bat files able to be launched on their own [(10)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes), but I felt it better to make these a bit more flexible if there’s IP changes, or multiple MiSTers, or files migrated from, say, SD to HDD so that these files will still work by just assigning a different default Launcher script to the platform - assuming the file tree (except the fat, usb0, etc.) remains the same (as in, you just copied/moved the files from one /games/ folder to another. Maybe you use more than one drive. Maybe it moves between MiSTers.
+See, `LaunchBox` REALLY wants to have an emulator or program attached to a platform. Originally, I had all of these .bat files able to be launched on their own [(10)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes), but I felt it better to make these a bit more flexible if there’s IP changes, or multiple MiSTers, or files migrated from, say, SD to HDD so that these files will still work by just assigning a different default Launcher script to the platform - assuming the file tree (except the fat, usb0, etc.) remains the same (as in, you just copied/moved the files from one /games/ folder to another. Maybe you use more than one drive. Maybe it moves between MiSTers.
 
 So, there’s two different options. They both do the same thing, but one of them runs silently, which you may or may not like. One is another .bat file and the other a VBS script. I started using the former, but migrated to the latter. Paste one of the two into a new Notepad document and save with the extension as indicated (.bat or .vbs):
 
 
-# **-------------------------Launcher Scripts--------------------------**
+# **Launcher Scripts**
 
-## ------------------------As a batch file (e.g. LauncherHDD.bat):-------------------------
+## As a batch file (e.g. LauncherHDD.bat):
 
-`@echo off`
-`set "MISTERIP=192.168.1.100:8182"`
+    @echo off
+    set "MISTERIP=192.168.1.100:8182"
 
-`rem Note: will likely be fat (for SD) or usb0 (for external/usb drive):`
-`set "MISTERDRIVE=usb0"`
+    rem Note: will likely be fat (for SD) or usb0 (for external/usb drive):
+    set "MISTERDRIVE=usb0"
 
-`rem Launches the OSD Menu to trigger the Autosave before launching another title.`
-`curl --request POST --url "http://%MISTERIP%/api/controls/keyboard/osd"`
+    rem Launches the OSD Menu to trigger the Autosave before launching another title.
+    curl --request POST --url "http://%MISTERIP%/api/controls/keyboard/osd"
 
-`rem Uncomment the rem in the next line to open the mister remote control website/app when launching.`
-`rem start "" http://%MISTERIP%/control`
+    rem Uncomment the rem in the next line to open the mister remote control website/app when launching.
+    rem start "" http://%MISTERIP%/control
 
-`rem Increase or decrease time (sec) for waiting for Autosave to complete.`
-`timeout /t 5`
+    rem Increase or decrease time (sec) for waiting for Autosave to complete.
+    timeout /t 5
 
-`rem For calling/launching the passed-in batch for a title.`
-`"%~1"`
+    rem For calling/launching the passed-in batch for a title.
+    "%~1"
 
-## ------------As a VBS script that runs silently (e.g. LauncherSD.vbs):----------------
+## As a VBS script that runs silently (e.g. LauncherSD.vbs):
 
-`Dim MISTERIP`
-`MISTERIP = "192.168.1.100:8182"`
+    Dim MISTERIP
+    MISTERIP = "192.168.1.100:8182"
 
-`' Note: will likely be fat (for SD) or usb0 (for external/usb drive):`
-`Dim MISTERDRIVE`
-`MISTERDRIVE = "fat"`
+    ' Note: will likely be fat (for SD) or usb0 (for external/usb drive):
+    Dim MISTERDRIVE
+    MISTERDRIVE = "fat"
 
-`Set shell = CreateObject("WScript.Shell")`
-`Set args = WScript.Arguments`
+    Set shell = CreateObject("WScript.Shell")
+    Set args = WScript.Arguments
 
-`' Set environment variables for passed-in batch file.`
-`shell.Environment("Process").Item("MISTERIP") = MISTERIP`
-`shell.Environment("Process").Item("MISTERDRIVE") = MISTERDRIVE`
+    ' Set environment variables for passed-in batch file.
+    shell.Environment("Process").Item("MISTERIP") = MISTERIP
+    shell.Environment("Process").Item("MISTERDRIVE") = MISTERDRIVE
 
-`' launches the OSD Menu to trigger the Autosave before launching another title.`
-`shell.Run "curl --request POST --url ""http://" & MISTERIP & "/api/controls/keyboard/osd"""`
+    ' launches the OSD Menu to trigger the Autosave before launching another title.
+    shell.Run "curl --request POST --url ""http://" & MISTERIP & "/api/controls/keyboard/osd"""
 
-`' Uncomment the ' in the next line to open the mister remote control website/app when launching.`
-`' shell.Run "http://" & MISTERIP & "/control"`
+    ' Uncomment the ' in the next line to open the mister remote control website/app when launching.
+    ' shell.Run "http://" & MISTERIP & "/control"
 
-`' increase or decrease time (ms) for Autosave to complete.`
-`WScript.Sleep 5000`
+    ' increase or decrease time (ms) for Autosave to complete.
+    WScript.Sleep 5000
 
-`' for calling/launching the passed-in batch for a title.`
-`If args.Count > 0 Then`
- `' Escape special characters for the entire file path`
-    `filePath = """" & args(0) & """"`
- `' Run the batch file with cmd /c to close when done`
-    `shell.Run "cmd /c """ & filePath & """", 0, False`
-`End If`
+    ' for calling/launching the passed-in batch for a title.
+    If args.Count > 0 Then
+     ' Escape special characters for the entire file path
+        filePath = """" & args(0) & """"
+     ' Run the batch file with cmd /c to close when done
+        shell.Run "cmd /c """ & filePath & """", 0, False
+    End If
 
 
 I made it a point to comment these so you know what everything is doing, more or less. The main thing is to put in your MiSTer’s IP address into the “MISTERIP=192.168.1.100:8182" field (the 8182 should be the same, but the option is there if it changes) and set the “MISTERDRIVE=” to, likely, usb0 or fat. This means that you’ll want a copy of these Launchers for each drive used and possibly for each unique IP, too.
 
 I put in options to open up the menu before launching a game to trigger the Autosave and an adjustable wait time afterwards in case you have a slow card, or something like that. Don’t want to be forgetting to save or corrupting a save, here! I also commented out a line to open the Mister Remote Control web page when launching should you desire to un-comment it. I imagine this script will grow as I figure out more or account for further variables/situations. You can test it (or use it) by dragging one of the game .bat files onto the Launcher script to run it.
 
-Alright, then! You did it! The first part is over. I’d make a zip of all of those files just in case. Maybe the file-list.txt files, too, in case you need those again for some reason. Now, onto LaunchBox.
+Alright, then! You did it! The first part is over. I’d make a zip of all of those files just in case. Maybe the file-list.txt files, too, in case you need those again for some reason. Now, onto `LaunchBox`.
 
-There’s a couple ways you can do this. When I had my finished folders of .bat files, I tried to do a bulk add of multiple platforms in LaunchBox, but it wasn’t working properly – it either didn’t want to properly match platforms or the program would just lock up. It also wouldn’t give the option to relocate the files to the LaunchBox folder, which is where I’d recommend those files end up in the end to make the whole installation portable.  It’s probably best (and, in the end, quicker) to just add systems one at a time. I’d also copy the Launcher file(s) you made earlier into the LaunchBox folder – I put them in the root of the games folder, myself.
+There’s a couple ways you can do this. When I had my finished folders of .bat files, I tried to do a bulk add of multiple platforms in `LaunchBox`, but it wasn’t working properly – it either didn’t want to properly match platforms or the program would just lock up. It also wouldn’t give the option to relocate the files to the `LaunchBox` folder, which is where I’d recommend those files end up in the end to make the whole installation portable.  It’s probably best (and, in the end, quicker) to just add systems one at a time. I’d also copy the Launcher file(s) you made earlier into the `LaunchBox` folder – I put them in the root of the games folder, myself.
 
 When adding games, you’ll be selecting that Launcher as your emulator. Just manually make the entries for each Launcher you made - you’ll need to select “all files” from the drop-down to find the .vbs files if you went that route. So, for my setup, I had every platform but Arcade use the Launcher-HDD.vbs “emulator” and Arcade use the Launcher-SD.vbs “emulator.” So, in other words, anything you have on the SD card should get the *SD.vbs or .bat with “fat” as the MISTERDRIVE variable and anything on the USB/Storage Drive will get the *HDD.vbs or .bat with “usb0” as the MISTERDRIVE variable, assuming it’s just one drive attached. You’ll need usb1, usb2, etc. for multiple external drives. Name them whatever helps/informs you – just something to keep them apart.
 
@@ -229,18 +225,18 @@ For grepwin, that ended up being useful for me when I needed to change something
 
 The Remote-api currently (I think) just picks the newest-date core in the _Console [(12)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) folder on your SD card. I personally use the LLAPI cores for the BliSSter add-on board. While it is listed as a TO-DO, there is no way currently to set those to the default cores. So, what I did was copy the LLAPI cores to my desktop, bulk changed the names (you don’t have to do it in bulk, but I love me some BulkRenameUtility) to remove the LLAPI_2 and replaced that with 3 to give the LLAPI cores a date a millennia in the future to make those the default and put those in the _Console folder. That’ll also make them easier to suss out for replacement/removal for updates to cores and eventual changes to the Remote-api. I did the same with the SNES savestate beta core to make that the default. Sure, it makes the _Console folder a bit more cluttered, but I’m not sure how often I’ll even be manually going in there now. Not sure what will happen yet with running the update script, though.
 
-If stuff isn’t launching, you may need to double check if your games folder name matches EXACTLY with the desired name. So, for example, not Gameboy - but GAMEBOY. You can tell it’s a folder-name problem if, after using the Launcher, a core launches but no game launches and the games folder is empty - also, if you were loading from USB, but it’s shows the SD card’s folder (because that has the correct name, likely). Since I didn’t have games on my SD card, and my install was fairly fresh, all of the platform’s folders were named how MiSTer wants them, so I just used those as a guide for how to rename the HDD folders. Separate from that, the Core folders also show as empty after launching a file from LaunchBox, so you will need to reboot to launch another core from the MiSTer itself – don’t know why that’s the case (temporary folders?!).
+If stuff isn’t launching, you may need to double check if your games folder name matches EXACTLY with the desired name. So, for example, not Gameboy - but GAMEBOY. You can tell it’s a folder-name problem if, after using the Launcher, a core launches but no game launches and the games folder is empty - also, if you were loading from USB, but it’s shows the SD card’s folder (because that has the correct name, likely). Since I didn’t have games on my SD card, and my install was fairly fresh, all of the platform’s folders were named how MiSTer wants them, so I just used those as a guide for how to rename the HDD folders. Separate from that, the Core folders also show as empty after launching a file from `LaunchBox`, so you will need to reboot to launch another core from the MiSTer itself – don’t know why that’s the case (temporary folders?!).
 
-I also did some more fun stuff like change the icon to the MiSTer’s LaunchBox icon to the MiSTer-kun icon to differentiate between my 2 LaunchBox installs. It’d be rad to do that with the other LaunchBox icons. I also changed the theme to better differentiate between the two installs.
+I also did some more fun stuff like change the icon to the MiSTer’s `LaunchBox` icon to the MiSTer-kun icon to differentiate between my 2 `LaunchBox` installs. It’d be rad to do that with the other `LaunchBox` icons. I also changed the theme to better differentiate between the two installs.
 
 
 ## Things I may try to figure out how to do:
 
----Keep the Launcher script running while the game is running for LaunchBox playtime. I’m not sure if this could work – or even if LaunchBox works this way - but perhaps something like indexStatus:{inProgress} could work for keeping the Launcher running until the game closes. I don’t know how to use that as there were no examples, and I spent way too much time trying to figure it out. However, if you launch a game and don’t touch LaunchBox, it’ll keep a timer running for the playtime until you do touch it.
+-Keep the Launcher script running while the game is running for `LaunchBox` playtime. I’m not sure if this could work – or even if `LaunchBox` works this way - but perhaps something like indexStatus:{inProgress} could work for keeping the Launcher running until the game closes. I don’t know how to use that as there were no examples, and I spent way too much time trying to figure it out. However, if you launch a game and don’t touch `LaunchBox`, it’ll keep a timer running for the playtime until you do touch it.
 
----Automate the heck out of it. I’m no scripting expert by any means – I hobbled my way through this – but it should theoretically be possible to make a script that checks each platform and makes the appropriate batch (or whatever) files from supported file-types per platform, full file name, and adjusting for the intended OS command line quirks. It would be great to be able to do your whole (or select portions of your) library in one (mostly unattended) go. Maybe even something that could check for new files? It’s going to take a lot of time for me to get to that level of scripting.
+-Automate the heck out of it. I’m no scripting expert by any means – I hobbled my way through this – but it should theoretically be possible to make a script that checks each platform and makes the appropriate batch (or whatever) files from supported file-types per platform, full file name, and adjusting for the intended OS command line quirks. It would be great to be able to do your whole (or select portions of your) library in one (mostly unattended) go. Maybe even something that could check for new files? It’s going to take a lot of time for me to get to that level of scripting.
 
----Maybe adding lines to back up save files locally. You could theoretically set up something for cloud saves, checking for and replacing saves with the newest file - with options for historical saves.
+-Maybe adding lines to back up save files locally. You could theoretically set up something for cloud saves, checking for and replacing saves with the newest file - with options for historical saves.
 
 
 ## Notes:
