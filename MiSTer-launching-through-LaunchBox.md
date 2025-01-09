@@ -1,6 +1,7 @@
 With Wizzo’s MiSTer Extensions, we can now launch files on the MiSTer over the network from console/curl commands. This guide shows you how to make pointers to your files to load into and launch from LaunchBox. [(1)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) 
 
-## What you’ll need (or, at least, what I used):
+## What You’ll Need 
+(or, at least, what I used)
 
 [MiSTer Extensions](https://github.com/wizzomafizzo/mrext)
 or with update_all (enabling the option in Tools & Scripts)
@@ -15,13 +16,13 @@ or with update_all (enabling the option in Tools & Scripts)
 
 [grepWin](https://github.com/stefankueng/grepWin/releases)  <--- optional, but can be helpful for changes and mistakes.
 
-# Guide:
+# Guide
 
 First and foremost, thank you to Wizzo for the utilities and notes that made this all possible. And thank you to everyone else that works on this amazing project. Be sure to throw Wizzo, Sorg, and all of these cats some love and (perhaps monetary) appreciation. 
 
 _NOTE: As I was putting the finishing touches on this guide, I saw that [ZapLauncher](https://github.com/Anime0t4ku/ZapLauncher) is a thing in development, but I don’t know how far away that is. So, maybe this isn’t for you, but I think this method has its benefits – and works today!_
 
-Make sure to get what is needed (above) and then we’ll start. It’ll be helpful to have a static-IP for your MiSTer, but not completely necessary. [(2)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) Once you have that, launch the Remote script from the MiSTer’s script menu to get that running and set it to boot with your MiSTer. That’ll also have your MiSTer’s IP, so make note of that.
+Make sure to get what is needed (above) and then we’ll start. It’ll be helpful to have a static-IP for your MiSTer, but not completely necessary. [(2)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) Once you have that, launch the `Remote` script from the MiSTer’s script menu to get that running and set it to boot with your MiSTer. That’ll also have your MiSTer’s IP, so make note of that.
 
 The main command to get a title running follows something like this:
 
@@ -36,7 +37,7 @@ The main command to get a title running follows something like this:
 
 We’ll be modifying that a bit to make it a bit more portable, but that (single) line is the key to all of this. There’s probably other ways to accomplish this same thing, but this is what I used and, with some mild syntax changes, works fine on Linux, too. The rest of the guide, however, will be referencing the Windows side of things, but I at least wanted to highlight the different syntax between the two OSes. [(3)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) The files you’ll be using will likely be in `/media/fat/` (for the SD card) or `/media/usb0/` (external USB). The platform names are pretty set-in-stone (and seemingly VERY case sensitive – had to update some folder names, myself).
 
-You’re going to want to connect your MiSTer drive containing your files to your computer. If you’re using the SD card for your games, this might get tricky with Windows as the card is Linux formatted. These next steps, I believe, can be done on Linux - the utilities listed above all have Linux releases (except grepWin) or you can find a utility to read the Linux partition, or work off of a backup that maintains the same file layout. So, for myself, all of my files with the exception of Arcade stuff are on my USB HDD. So, I made a local copy [(4)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) of my Arcade .mra files in the `/media/fat/_Arcade` folder and attached my MiSTer’s NTFS formatted HDD to my PC. 
+You’re going to want to connect your MiSTer drive containing your files to your computer. If you’re using the SD card for your games, this might get tricky with Windows as the card is Linux formatted. These next steps, I believe, can be done on Linux - the utilities listed above all have Linux releases (except grepWin) or you can find a utility to read the Linux partition, or work off of a backup that maintains the same file layout. So, for myself, all of my files with the exception of _Arcade_ stuff are on my USB HDD. So, I made a local copy [(4)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) of my Arcade .mra files in the `/media/fat/_Arcade` folder and attached my MiSTer’s NTFS formatted HDD to my PC. 
 
 Open _`FilelistCreator`_. In the settings on the right, you’ll want _Files_ checked and _Folders_ unchecked. In the _General_ column, have everything unchecked except _Path_ and _Format_ (the latter only for sorting). Under _Table Structure>Additional Information_ options, uncheck everything. Make sure to go into _Settings>Save or Load Settings_ to save and not have to redo this on every program start.
 
@@ -50,7 +51,7 @@ Now then, let’s use _Genesis/MegaDrive_ as an example and let’s say your dri
 
 `G:\games\MegaDrive\C\Croquet '95 (USA, Europe).md`
 
-...and thankfully grouped alphabetically by format in case you need to double check your work. Now, uncheck _Columns>Format_ and save the file. [(7)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) The default `file-list` prompt is what is passed into our file splitter (more on that in a sec…), but I would get into the habit of adding the system and file-extensions-used as a note for what needs replacement in Notepad++. (E.g. let’s say no `.gen` files so something like: `file-list-Mega-md, bin.txt`) When saved (close to the root of the drive if you can), it’ll open in regular `Notepad` right away. Here is where I’d use _Edit>Replace..._ (Ctrl-H) change all of the `\`  to  `/`   This is done, in part, because we’re passing these in as web addresses which needs the forward slash. Save that, then make a copy of the file - denoting the copy as the one used for renaming.
+...and thankfully grouped alphabetically by format in case you need to double check your work. Now, uncheck _Columns>Format_ and save the file. [(7)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes) The default `file-list` prompt is what is passed into our file splitter (more on that in a sec…), but I would get into the habit of adding the system and file-extensions-used as a note for what needs replacement in `Notepad++`. (E.g. let’s say no `.gen` files so something like: `file-list-Mega-md, bin.txt`) When saved (close to the root of the drive if you can), it’ll open in regular `Notepad` right away. Here is where I’d use _Edit>Replace..._ (Ctrl-H) change all of the `\`  to  `/`   This is done, in part, because we’re passing these in as web addresses which needs the forward slash. Save that, then make a copy of the file - denoting the copy as the one used for renaming.
 
 Open both the original and copy in `Notepad++` (the tabs will help ease the back-and-forth string replacing). Go to _Search>Replace..._ (Ctrl-H). In the original `file-list.txt`, we’ll need to change a few extra things first to make sure stuff is split up properly (with characters intact) and for being passed in as web addresses. You’ll _Find_ and _Replace All_:
 
@@ -138,17 +139,17 @@ I’d move that `MegaDrive` (and all subsequent split/rename) folder(s) to anoth
 
 **Some notes on what gets passed in with some systems:**
 
--Arcade games work fine by calling the .mra files in the _Arcade folder(s). That also helps with getting proper names into `LaunchBox` for scraping. You can seemingly call any .mra file, like favorites.
+-Arcade games work fine by calling the `.mra` files in the `_Arcade` folder(s). That also helps with getting proper names into `LaunchBox` for scraping. You can seemingly call any `.mra` file, like favorites.
 
--NeoGeo just needs the main game folder passed in; I’d still make a list using the crom0 files just so you can have something to replace in NotePad++ for the last bit of the string. Getting them scraped properly in `LaunchBox`, though, didn’t work (to which I was surprised). There’s a romset.xml file in the NeoGeo games folder that I used with a spreadsheet and `FileBot` to (painstakingly) get those files renamed. Hopefully there’s a better process someone can find.
+-NeoGeo just needs the main game folder passed in; I’d still make a list using the `crom0` files just so you can have something to replace in `NotePad++` for the last bit of the string. Getting them scraped properly in `LaunchBox`, though, didn’t work (to which I was surprised). There’s a `romset.xml` file in the `NeoGeo` games folder that I used with a spreadsheet and `FileBot` to (painstakingly) get those files renamed (I'll include that in the downloads). Hopefully there’s a better process someone can find.
 
--Be careful with mixed GB files in cores like Super GB and GB-2P [(9)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes). I did the .gb files first and then copied the messed up remaining file extensions for proper renaming. So `.gb` to `.gb\”}”` then `gb\"}"c` to `gbc\"}"` and (if relevant) `gb\"}"a` to `gba\"}"`
+-Be careful with mixed GB files in cores like _Super GB_ and _GB-2P_ [(9)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes). I did the `.gb` files first and then copied the messed up remaining file extensions for proper renaming. So `.gb` to `.gb\”}”` then `gb\"}"c` to `gbc\"}"` and (if relevant) `gb\"}"a` to `gba\"}"`
 
 So, you may be saying, “Wait! These files don’t work at all!” Well, we’re most of the way there, but there’s still one main thing to do before we import our files into `LaunchBox`. 
 
 See, `LaunchBox` REALLY wants to have an emulator or program attached to a platform. Originally, I had all of these `.bat` files able to be launched on their own [(10)](https://github.com/PointNClickPops/MiSTerBox/wiki/MiSTer-launching-through-LaunchBox/_edit#notes), but I felt it better to make these a bit more flexible if there’s IP changes, or multiple MiSTers, or files migrated from, say, SD to HDD so that these files will still work by just assigning a different default launcher script to the platform - assuming the file tree (except the `fat`, `usb0`, etc.) remains the same (as in, you just copied/moved the files from one `/games/` folder to another. Maybe you use more than one drive. Maybe it moves between MiSTers.
 
-So, there’s two different options. They both do the same thing, but one of them runs silently, which you may or may not like. One is another `.bat` file and the other a VBS script. I started using the former, but migrated to the latter. Paste one of the two into a new Notepad document and save with the extension as indicated (`.bat` or `.vbs`):
+So, there’s two different options. They both do the same thing, but one of them runs silently, which you may or may not like. One is another `.bat` file and the other a VBS script. I started using the former, but migrated to the latter. Paste one of the two into a new `Notepad` document and save with the extension as indicated (`.bat` or `.vbs`):
 
 
 ## **Launcher Scripts**
@@ -236,14 +237,14 @@ I also did some more fun stuff like change the icon to the MiSTer’s `LaunchBox
 
 ## Things I may try to figure out how to do
 
--Keep the Launcher script running while the game is running for `LaunchBox` playtime. I’m not sure if this could work – or even if `LaunchBox` works this way - but perhaps something like `indexStatus:{inProgress}` could work for keeping the launcher running until the game closes. I don’t know how to use that as there were no examples, and I spent way too much time trying to figure it out. However, if you launch a game and don’t touch `LaunchBox`, it’ll keep a timer running for the playtime until you do touch it.
+-Keep the Launcher script running while the game is running for `LaunchBox` playtime. I’m not sure if this could work – or even if `LaunchBox` works this way - but perhaps something like `indexStatus:{inProgress}` could work for keeping the launcher running until the game closes. I don’t know how to use that as there were no examples, and I spent way too much time trying to figure it out. However, if you launch a game and don’t touch `LaunchBox`, it’ll keep a timer running for the playtime until you do touch it - I think un-commenting the line for launching the Mister Remote Control can help do this.
 
 -Automate the heck out of it. I’m no scripting expert by any means – I hobbled my way through this – but it should theoretically be possible to make a script that checks each platform and makes the appropriate batch (or whatever) files from supported file-types per platform, full file name, and adjusting for the intended OS command line quirks. It would be great to be able to do your whole (or select portions of your) library in one (mostly unattended) go. Maybe even something that could check for new files? It’s going to take a lot of time for me to get to that level of scripting.
 
 -Maybe adding lines to back up save files locally. You could theoretically set up something for cloud saves, checking for and replacing saves with the newest file - with options for historical saves.
 
 
-## Notes:
+## Notes
 
 (1) - I’m pretty sure this should work from other launchers, too, but I tested it on and use LaunchBox on Windows, so I can only verify that specifically.
 
